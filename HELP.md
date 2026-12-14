@@ -106,7 +106,7 @@ Kagi caps the Custom CSS box at 40,000 characters, and every list entry costs ab
 
 Kagi's limit applies only to what's in the box, so the file it loads can be any size.
 
-**Why Google Cloud Storage.** A browser loads a stylesheet only from the servers a site allows. Kagi's security policy (its `style-src`) allows its own servers and Google's (`*.googleapis.com`), which includes Google Cloud Storage. A file on your own website or most other hosts would be blocked. This was checked on 13 December 2026. Kagi can change the policy at any time, and if it does, the theme quietly stops loading.
+**Why Google Cloud Storage.** A browser loads a stylesheet only from the servers a site allows. Kagi's security policy (its `style-src`) allows its own servers and Google's (`*.googleapis.com`), which includes Google Cloud Storage. A file on your own website or most other hosts would be blocked. This was checked on 13 December 2026. Kagi can change the policy at any time, and if it does, the theme would stop loading.
 
 **What you'd need to do.**
 1. In Google Cloud, create a bucket and make one object, `kagi.css`, publicly readable. Google Cloud requires a billing account, but a single small file fits in the free tier.
