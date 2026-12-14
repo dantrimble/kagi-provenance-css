@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kagi Provenance</title>
+<link rel="stylesheet" href="style.css">
+<script src="generator.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <h1>Kagi Provenance</h1>
+  <span id="status" class="status">Loading…</span>
+  <span class="spacer"></span>
+  <button id="export" class="ghost" type="button">Export</button>
+  <button id="import" class="ghost" type="button">Import</button>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <a id="help" class="btn ghost" href="https://github.com/dantrimble/kagi-provenance-css/blob/main/HELP.md" target="_blank" rel="noopener">Help</a>
+  <button id="revert" class="ghost" disabled>Revert</button>
+  <button id="save" disabled>Save <kbd>⌘S</kbd></button>
+</header>
+
+<main class="layout">
+  <section class="lists">
+    <div class="tier tier-primary">
+      <h2><span class="chip chip-primary">PRIMARY</span> Gold title, never faded, always eligible for the top 3</h2>
+      <div class="editors">
+        <label class="editor">
+          <span class="lbl">Suffixes <em>e.g. .gov.uk</em><b data-count="primarySuffixes"></b></span>
+          <textarea data-key="primarySuffixes" spellcheck="false"></textarea>
+        </label>
+        <label class="editor">
+          <span class="lbl">Domains <em>incl. subdomains</em><b data-count="primaryDomains"></b></span>
+          <textarea data-key="primaryDomains" spellcheck="false"></textarea>
+        </label>
+        <label class="editor">
+          <span class="lbl">Patterns <em>URL substring</em><b data-count="primaryPatterns"></b></span>
+          <textarea data-key="primaryPatterns" spellcheck="false"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="tier tier-slop">
+      <h2><span class="chip chip-slop">SLOP</span> Content farms. Faded, excluded from the top 3</h2>
+      <div class="editors">
+        <label class="editor">
+          <span class="lbl">Domains<b data-count="slopDomains"></b></span>
+          <textarea data-key="slopDomains" spellcheck="false"></textarea>
+        </label>
+        <label class="editor">
+          <span class="lbl">Patterns<b data-count="slopPatterns"></b></span>
+          <textarea data-key="slopPatterns" spellcheck="false"></textarea>
+        </label>
+      </div>
+    </div>
+
+    <div class="tier tier-aff">
+      <h2><span class="chip chip-aff">AFFILIATE</span> Review and deal mills. Faded, excluded from the top 3</h2>
+      <div class="editors">
+        <label class="editor">
+          <span class="lbl">Domains<b data-count="affiliateDomains"></b></span>
+          <textarea data-key="affiliateDomains" spellcheck="false"></textarea>
+        </label>
+        <label class="editor">
+          <span class="lbl">Patterns<b data-count="affiliatePatterns"></b></span>
+          <textarea data-key="affiliatePatterns" spellcheck="false"></textarea>
+        </label>
+      </div>
+    </div>
+    <div class="tier tier-social">
+      <h2><span class="chip chip-social">SOCIAL</span> Social networks. Gray, not faded, never a top-3 card</h2>
+      <div class="editors">
+        <label class="editor">
+          <span class="lbl">Domains<b data-count="socialDomains"></b></span>
+          <textarea data-key="socialDomains" spellcheck="false"></textarea>
+        </label>
+        <label class="editor">
+          <span class="lbl">Patterns<b data-count="socialPatterns"></b></span>
+          <textarea data-key="socialPatterns" spellcheck="false"></textarea>
+        </label>
+      </div>
+    </div>
+    <p class="hint">One entry per line. Lines starting with <code>#</code> are ignored. Domains are cleaned on save (scheme, <code>www.</code> and paths removed). Precedence: primary beats slop beats affiliate beats social.</p>
+  </section>
+
+  <aside class="side">
+    <div class="panel">
+      <h3>Quick add</h3>
+      <form id="addForm" class="row">
+        <select id="addKey" aria-label="List">
+          <option value="primaryDomains">Primary domain</option>
+          <option value="primarySuffixes">Primary suffix</option>
+          <option value="primaryPatterns">Primary pattern</option>
+          <option value="slopDomains">Slop domain</option>
+          <option value="slopPatterns">Slop pattern</option>
+          <option value="affiliateDomains">Affiliate domain</option>
+          <option value="affiliatePatterns">Affiliate pattern</option>
+          <option value="socialDomains">Social domain</option>
+          <option value="socialPatterns">Social pattern</option>
+        </select>
+        <input id="addValue" placeholder="example.com" autocomplete="off" spellcheck="false">
+        <button>Add</button>
+      </form>
+      <p id="bmWrap" class="small">Bookmarklet: drag <a id="bookmarklet" class="bm">+ Kagi Provenance</a> to your bookmarks bar. Click it on any site to open this page with that domain ready to add.</p>
+    </div>
+
+    <div class="panel">
+      <h3>URL tester</h3>
+      <input id="testUrl" placeholder="Paste a result URL" autocomplete="off" spellcheck="false">
+      <div id="testOut" class="test-out"></div>
+    </div>
+
+    <div class="panel output">
+      <div class="row between">
+        <h3>Generated CSS</h3>
+        <button id="copy">Copy</button>
+      </div>
+      <label class="check"><input type="checkbox" id="minify"> Minify to condense CSS size</label>
+      <div class="meter"><div id="meterFill"></div></div>
+      <p id="size" class="small"></p>
+      <p id="sizeWarn" class="small warn-line" hidden></p>
+      <textarea id="css" readonly spellcheck="false"></textarea>
+      <p class="small">Paste into Kagi › Settings › Appearance › <a href="https://kagi.com/settings/custom_css" target="_blank" rel="noopener">Custom CSS</a>. Copy works on unsaved edits too.</p>
+    </div>
+  </aside>
+</main>
+</body>
+</html>
