@@ -808,7 +808,13 @@ function validateImport(data) {
   return { ok: true, lists };
 }
 
+/** Should Minify start ticked? On unless the saved choice ("0") says otherwise. */
+function minifyDefault(saved) {
+  return saved !== "0";
+}
+
 const api = {
+  minifyDefault,
   LIST_KEYS, DEFAULT_LISTS, KAGI_LIMIT, SIZE_WARN, MAX_ENTRIES, MAX_ENTRY_LEN,
   normalizeEntry, parseList, isCleanEntry, validateImport,
   normalizeTestUrl, classifyUrl, generateCss, minifyCss, kagiCount,

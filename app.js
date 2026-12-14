@@ -9,7 +9,7 @@
 (function () {
 "use strict";
 
-const { LIST_KEYS, DEFAULT_LISTS, KAGI_LIMIT, SIZE_WARN, parseList, validateImport, classifyUrl, normalizeTestUrl, generateCss, minifyCss, kagiCount } = window.KagiProvenance;
+const { LIST_KEYS, DEFAULT_LISTS, KAGI_LIMIT, SIZE_WARN, parseList, validateImport, classifyUrl, normalizeTestUrl, generateCss, minifyCss, kagiCount, minifyDefault } = window.KagiProvenance;
 
 const LISTS_KEY = "kagi-provenance:lists";
 const MINIFY_KEY = "kagi-provenance:minify";
@@ -177,7 +177,7 @@ document.addEventListener("keydown", (e) => {
 });
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
-$("#minify").checked = recall(MINIFY_KEY) === "1";
+$("#minify").checked = minifyDefault(recall(MINIFY_KEY));
 $("#minify").addEventListener("change", () => { store(MINIFY_KEY, $("#minify").checked ? "1" : "0"); render(); });
 
 $("#addForm").addEventListener("submit", (e) => {

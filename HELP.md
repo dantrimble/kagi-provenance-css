@@ -71,7 +71,7 @@ Paste any web address to see which tier it lands in and the exact entry that mat
 
 This box shows the CSS built from your lists. It updates as you type, and **Copy** puts exactly what's in the box on your clipboard.
 
-**Minify to condense CSS size** (off by default) removes the spacing and comments: the same CSS, readable by browsers rather than people, and several thousand characters smaller. With the default lists, the readable version sits right at Kagi's limit, so you'll likely want Minify on.
+**Minify to condense CSS size** (on by default) removes the spacing and comments: the same CSS, readable by browsers rather than people, and several thousand characters smaller. With the default lists, the readable version is just over Kagi's limit, so leave Minify on unless you want to read or edit the CSS by hand.
 
 The meter shows the size against **Kagi's limit of 40,000 characters**. Copy is disabled above the limit, and a warning appears at 36,000. Browsers send each line break as two characters, so the meter counts them that way, which is another reason the readable version runs larger. Every entry costs characters: a domain costs roughly 100, because it appears twice, once in its tier's rule and once in the rule that keeps it out of the top-3 cards. A long slop list is usually what fills the budget.
 
@@ -95,6 +95,29 @@ The builder has no server and no account. **Save** keeps your lists in this brow
 ## Limits
 
 The theme depends on the class names on Kagi's pages. Kagi can change them at any time, and when it does, parts of the theme may stop working until the generator is updated. That's true of any custom Kagi theme.
+
+## Going past 40,000 characters (not built in)
+
+Kagi caps the Custom CSS box at 40,000 characters, and every list entry costs about 100. There's a way past the cap that this builder **doesn't** offer, but you can set it up yourself.
+
+**How it works.** Instead of pasting the whole theme into Kagi, you paste one line that tells the browser to load the theme from somewhere else:
+
+    @import url("https://storage.googleapis.com/YOUR-BUCKET/kagi.css");
+
+Kagi's limit applies only to what's in the box, so the file it loads can be any size.
+
+**Why Google Cloud Storage.** A browser loads a stylesheet only from the servers a site allows. Kagi's security policy (its `style-src`) allows its own servers and Google's (`*.googleapis.com`), which includes Google Cloud Storage. A file on your own website or most other hosts would be blocked. This was checked on 13 December 2026. Kagi can change the policy at any time, and if it does, the theme quietly stops loading.
+
+**What you'd need to do.**
+1. In Google Cloud, create a bucket and make one object, `kagi.css`, publicly readable. Google Cloud requires a billing account, but a single small file fits in the free tier.
+2. Upload the CSS from this builder as that object, with content type `text/css`. A short cache lifetime (a few minutes) means updates show up quickly.
+3. Paste the `@import` line above, with your bucket name, as the **first line** of Kagi's Custom CSS.
+4. Every time you change your lists, upload the new CSS again. The builder can't do this for you.
+
+**Trade-offs.**
+- Your lists become public. Anyone with the URL can read the file.
+- Google sees a request each time a Kagi page loads the file (only when it isn't cached). Kagi's referrer policy sends Google only "kagi.com", not your searches, but Google still sees your IP address.
+- It depends on Kagi continuing to allow `*.googleapis.com` in its policy.
 
 ## License
 

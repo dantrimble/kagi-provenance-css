@@ -176,3 +176,9 @@ test("isCleanEntry", () => {
   assert.ok(!G.isCleanEntry(""));
   assert.ok(!G.isCleanEntry("a\u007fb"));
 });
+
+test("Minify starts on with no saved choice, and a saved choice wins", () => {
+  assert.equal(G.minifyDefault(null), true);
+  assert.equal(G.minifyDefault("1"), true);
+  assert.equal(G.minifyDefault("0"), false);
+});
